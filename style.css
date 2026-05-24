@@ -1,0 +1,799 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    background-color: #0f0f0f;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+
+    padding-bottom: 120px;
+}
+
+.title {
+
+    text-align: center;
+
+    font-size: 48px;
+
+    margin-top: 40px;
+
+    margin-bottom: 30px;
+
+    color: #60a5fa;
+
+    letter-spacing: 1px;
+}
+
+.top-controls {
+
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin: 20px auto 40px;
+
+    display: flex;
+
+    gap: 20px;
+
+    align-items: center;
+}
+
+#searchBar {
+
+    flex: 1;
+
+    padding: 18px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background-color: #1a1a1a;
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+#filterStatus {
+
+    padding: 18px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background-color: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    outline: none;
+}
+
+#filterStatus:hover {
+
+    background-color: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+#watchlist {
+
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    list-style: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+}
+
+#watchlist li {
+
+    background-color: #181818;
+
+    border-radius: 24px;
+
+    padding: 24px;
+
+    display: flex;
+
+    gap: 24px;
+
+    position: relative;
+
+    transition: 0.3s;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+#watchlist li:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 0 25px rgba(37,99,235,0.25);
+}
+
+.anime-poster {
+
+    width: 140px;
+
+    height: 200px;
+
+    object-fit: cover;
+
+    border-radius: 16px;
+
+    flex-shrink: 0;
+}
+
+.anime-info {
+
+    flex: 1;
+}
+
+.anime-info h3 {
+
+    font-size: 30px;
+
+    margin-bottom: 14px;
+}
+
+.status-badge {
+
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    border-radius: 999px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin-bottom: 16px;
+}
+
+.Watching {
+
+    background-color: #2563eb;
+}
+
+.Completed {
+
+    background-color: #16a34a;
+}
+
+.Plan-To-Watch {
+
+    background-color: #9333ea;
+}
+
+.episode-text {
+
+    margin-bottom: 10px;
+
+    color: #d1d5db;
+
+    font-size: 16px;
+}
+
+.rating-text {
+
+    color: #facc15;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+.review-text {
+
+    color: #d1d5db;
+
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+}
+
+.progress-bar {
+
+    width: 100%;
+
+    height: 12px;
+
+    background-color: #2a2a2a;
+
+    border-radius: 999px;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+
+    height: 100%;
+
+    background-color: #2563eb;
+
+    transition: 0.4s;
+
+    border-radius: 999px;
+}
+
+.extra-info {
+
+    max-height: 0;
+
+    overflow: hidden;
+
+    opacity: 0;
+
+    transition:
+    max-height 0.5s ease,
+    opacity 0.5s ease;
+
+    margin-top: 10px;
+}
+
+#watchlist li.expanded .extra-info {
+
+    max-height: 500px;
+
+    opacity: 1;
+
+    margin-top: 20px;
+}
+
+.genre-text {
+
+    color: #60a5fa;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+
+    line-height: 1.6;
+}
+
+.synopsis-text {
+
+    color: #d1d5db;
+
+    line-height: 1.8;
+}
+
+.button-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.edit-btn,
+.delete-btn {
+
+    border: none;
+
+    padding: 12px 18px;
+
+    border-radius: 14px;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.edit-btn {
+
+    background-color: #f59e0b;
+}
+
+.edit-btn:hover {
+
+    background-color: #d97706;
+}
+
+.delete-btn {
+
+    background-color: #dc2626;
+}
+
+.delete-btn:hover {
+
+    background-color: #b91c1c;
+}
+
+.floating-btn {
+
+    position: fixed;
+
+    bottom: 30px;
+
+    right: 30px;
+
+    width: 72px;
+
+    height: 72px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background-color: #2563eb;
+
+    color: white;
+
+    font-size: 42px;
+
+    cursor: pointer;
+
+    z-index: 999;
+
+    transition: 0.3s;
+
+    box-shadow: 0 0 20px rgba(37,99,235,0.5);
+}
+
+.floating-btn:hover {
+
+    transform: scale(1.1);
+
+    background-color: #1d4ed8;
+}
+
+.stats-btn {
+
+    position: fixed;
+
+    bottom: 120px;
+
+    right: 30px;
+
+    width: 72px;
+
+    height: 72px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background-color: #9333ea;
+
+    color: white;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    z-index: 999;
+
+    transition: 0.3s;
+
+    box-shadow: 0 0 20px rgba(147,51,234,0.5);
+}
+
+.stats-btn:hover {
+
+    transform: scale(1.1);
+
+    background-color: #7e22ce;
+}
+
+.profile-btn {
+
+    position: fixed;
+
+    bottom: 210px;
+
+    right: 30px;
+
+    width: 72px;
+
+    height: 72px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background-color: #14b8a6;
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    z-index: 999;
+
+    transition: 0.3s;
+}
+
+.profile-btn:hover {
+
+    transform: scale(1.1);
+}
+
+.modal,
+.stats-modal,
+.profile-modal {
+
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background-color: rgba(0,0,0,0.7);
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 2000;
+}
+
+.modal-content,
+.stats-content,
+.profile-content {
+
+    background-color: #181818;
+
+    border-radius: 24px;
+
+    padding: 35px;
+
+    width: 700px;
+
+    max-width: 90%;
+
+    position: relative;
+
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.modal-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+
+    position: absolute;
+
+    top: 100px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    cursor: move;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background-color: #2a2a2a;
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.modal-content textarea {
+
+    resize: none;
+
+    height: 120px;
+}
+
+.modal-content button {
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background-color: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.modal-content button:hover {
+
+    background-color: #1d4ed8;
+}
+
+.close-btn {
+
+    position: absolute;
+
+    top: 18px;
+
+    right: 24px;
+
+    font-size: 32px;
+
+    cursor: pointer;
+}
+
+.stats-title {
+
+    text-align: center;
+
+    font-size: 38px;
+
+    margin-bottom: 35px;
+
+    color: #60a5fa;
+}
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 22px;
+}
+
+.stat-card {
+
+    background-color: #232323;
+
+    border-radius: 22px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 0 20px rgba(37,99,235,0.25);
+}
+
+.stat-card h1 {
+
+    font-size: 54px;
+
+    color: #60a5fa;
+
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+
+    color: #d1d5db;
+
+    font-size: 18px;
+}
+
+.profile-content {
+
+    width: 400px;
+
+    text-align: center;
+}
+
+.profile-image {
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    margin-bottom: 20px;
+}
+
+#profileUsername {
+
+    margin-bottom: 20px;
+
+    color: #60a5fa;
+}
+
+.logout-btn {
+
+    width: 100%;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background-color: #dc2626;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+.login-screen {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background-color: #0f0f0f;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 5000;
+}
+
+.login-box {
+
+    width: 400px;
+
+    max-width: 90%;
+
+    background-color: #181818;
+
+    padding: 40px;
+
+    border-radius: 24px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.login-box h1 {
+
+    text-align: center;
+
+    color: #60a5fa;
+}
+
+.login-box input {
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background-color: #2a2a2a;
+
+    color: white;
+
+    outline: none;
+}
+
+.login-box button {
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background-color: #2563eb;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+
+    background-color: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+
+    .top-controls {
+
+        flex-direction: column;
+    }
+
+    #watchlist li {
+
+        flex-direction: column;
+    }
+
+    .anime-poster {
+
+        width: 100%;
+
+        height: auto;
+    }
+
+    .button-group {
+
+        width: 100%;
+
+        flex-direction: row;
+    }
+
+    .edit-btn,
+    .delete-btn {
+
+        flex: 1;
+    }
+}

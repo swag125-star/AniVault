@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>My Anime Watchlist</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="login-screen" id="loginScreen">
+
+    <div class="login-box">
+
+        <h1>AnimeVault</h1>
+
+        <input
+        type="text"
+        id="usernameInput"
+        placeholder="Username">
+
+        <input
+        type="password"
+        id="passwordInput"
+        placeholder="Password">
+
+        <input
+        type="text"
+        id="profileImageInput"
+        placeholder="Profile Image URL (optional)">
+
+        <button onclick="signupUser()">
+            Sign Up
+        </button>
+
+        <button onclick="loginUser()">
+            Login
+        </button>
+
+    </div>
+
+</div>
+
+    <h1 class="title">
+
+        My Anime Watchlist
+
+    </h1>
+
+    <div class="top-controls">
+
+        <input
+        type="text"
+
+        id="searchBar"
+
+        placeholder="Search your watchlist..."
+
+        onkeyup="searchWatchlist()">
+
+        <select
+        id="filterStatus"
+
+        onchange="filterAnime()">
+
+            <option value="All">
+
+                All Anime
+
+            </option>
+
+            <option value="Watching">
+
+                Watching
+
+            </option>
+
+            <option value="Completed">
+
+                Completed
+
+            </option>
+
+            <option value="Plan To Watch">
+
+                Plan To Watch
+
+            </option>
+
+        </select>
+
+    </div>
+
+    <ul id="watchlist"></ul>
+
+    <button
+    class="floating-btn"
+
+    onclick="openModal()">
+
+        +
+
+    </button>
+
+    <button
+    class="stats-btn"
+
+    onclick="openStats()">
+
+        📊
+
+    </button>
+
+    <button
+class="profile-btn"
+onclick="openProfile()">
+
+    👤
+
+</button>
+
+    <div class="modal" id="animeModal">
+
+        <div class="modal-content">
+
+            <span
+            class="close-btn"
+
+            onclick="closeModal()">
+
+                &times;
+
+            </span>
+
+            <h2>Add Anime</h2>
+
+            <input
+            type="text"
+
+            id="animeInput"
+
+            placeholder="Anime Name">
+
+            <select id="statusInput">
+
+                <option value="Watching">
+
+                    Watching
+
+                </option>
+
+                <option value="Completed">
+
+                    Completed
+
+                </option>
+
+                <option value="Plan To Watch">
+
+                    Plan To Watch
+
+                </option>
+
+            </select>
+
+            <input
+            type="number"
+
+            id="currentEpisode"
+
+            placeholder="Current Episode">
+
+            <input
+            type="number"
+
+            id="animeRating"
+
+            placeholder="Rating /10"
+
+            min="1"
+
+            max="10">
+
+            <textarea
+            id="animeReview"
+
+            placeholder="Write your review...">
+
+            </textarea>
+
+            <button onclick="addAnime()">
+
+                Save Anime
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div
+    class="stats-modal"
+
+    id="statsModal">
+
+        <div class="stats-content">
+
+            <span
+            class="close-btn"
+
+            onclick="closeStats()">
+
+                &times;
+
+            </span>
+
+            <h2 class="stats-title">
+
+                Anime Dashboard
+
+            </h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <h1 id="totalAnime">
+
+                        0
+
+                    </h1>
+
+                    <p>Total Anime</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h1 id="watchingAnime">
+
+                        0
+
+                    </h1>
+
+                    <p>Watching</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h1 id="completedAnime">
+
+                        0
+
+                    </h1>
+
+                    <p>Completed</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h1 id="completionRate">
+
+                        0%
+
+                    </h1>
+
+                    <p>Completion Rate</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h1 id="monthlyActivity">
+
+                        0
+
+                    </h1>
+
+                    <p>Monthly Watch Activity</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div
+class="profile-modal"
+id="profileModal">
+
+    <div class="profile-content">
+
+        <span
+        class="close-btn"
+        onclick="closeProfile()">
+
+            &times;
+
+        </span>
+
+        <img
+        id="profileImage"
+        class="profile-image"
+        src="">
+
+        <h2 id="profileUsername">
+
+            Username
+
+        </h2>
+
+        <button
+        class="logout-btn"
+        onclick="logoutUser()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</div>
+
+    <script>
+
+        let modal =
+        document.querySelector(".modal-content");
+
+        let isDragging = false;
+
+        let offsetX, offsetY;
+
+        function openModal() {
+
+            document.getElementById("animeModal")
+            .style.display = "flex";
+
+        }
+
+        function closeModal() {
+
+            document.getElementById("animeModal")
+            .style.display = "none";
+
+        }
+
+        function openStats() {
+
+            document.getElementById("statsModal")
+            .style.display = "flex";
+
+        }
+
+        function closeStats() {
+
+            document.getElementById("statsModal")
+            .style.display = "none";
+
+        }
+
+        modal.addEventListener("mousedown",
+
+        function(e) {
+
+            isDragging = true;
+
+            offsetX =
+            e.clientX - modal.offsetLeft;
+
+            offsetY =
+            e.clientY - modal.offsetTop;
+
+        });
+
+        document.addEventListener("mousemove",
+
+        function(e) {
+
+            if (!isDragging) return;
+
+            modal.style.left =
+            e.clientX - offsetX + "px";
+
+            modal.style.top =
+            e.clientY - offsetY + "px";
+
+        });
+
+        document.addEventListener("mouseup",
+
+        function() {
+
+            isDragging = false;
+
+        });
+
+        async function addAnime() {
+
+            let animeName =
+            document.getElementById("animeInput")
+            .value;
+
+            let animeStatus =
+            document.getElementById("statusInput")
+            .value;
+
+            let currentEpisode =
+            document.getElementById("currentEpisode")
+            .value;
+
+            let animeRating =
+            document.getElementById("animeRating")
+            .value;
+
+            let animeReview =
+            document.getElementById("animeReview")
+            .value;
+
+            if (animeName === "") {
+
+                alert("Please enter anime name");
+
+                return;
+
+            }
+
+            let response = await fetch(
+
+            `https://api.jikan.moe/v4/anime?q=${animeName}&limit=1`
+
+            );
+
+            let data =
+            await response.json();
+
+            let animeData =
+            data.data[0];
+
+            let animeImage =
+            animeData.images.jpg.image_url;
+
+            let totalEpisodes =
+            animeData.episodes || "?";
+
+            let synopsis =
+            animeData.synopsis
+            || "No synopsis available.";
+
+            let genres =
+            animeData.genres
+            .map(genre => genre.name)
+            .join(", ");
+
+            let currentMonth =
+            new Date().getMonth();
+
+            let watchlist =
+            document.getElementById("watchlist");
+
+            let listItem =
+            document.createElement("li");
+
+            listItem.innerHTML = `
+
+                <img
+                class="anime-poster"
+                src="${animeImage}">
+
+                <div
+                class="anime-info"
+
+                data-month="${currentMonth}">
+
+                    <h3>${animeName}</h3>
+
+                    <p class="status-badge
+                    ${animeStatus.replaceAll(" ", "-")}">
+
+                        ${animeStatus}
+
+                    </p>
+
+                    <p class="episode-text">
+
+                        ${currentEpisode}
+                        /
+                        ${totalEpisodes}
+                        Episodes
+
+                    </p>
+
+                    <p class="rating-text">
+
+                        ${animeRating}/10 ⭐
+
+                    </p>
+
+                    <p class="review-text">
+
+                        "${animeReview}"
+
+                    </p>
+
+                    <div class="progress-bar">
+
+                        <div
+                        class="progress-fill"
+
+                        style="
+                        width:
+                        ${(currentEpisode / totalEpisodes) * 100}%;
+                        ">
+                        </div>
+
+                    </div>
+
+                    <div class="extra-info">
+
+                        <p class="genre-text">
+
+                            Genres:
+                            ${genres}
+
+                        </p>
+
+                        <p class="synopsis-text">
+
+                            ${synopsis}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button class="edit-btn">
+
+                        Edit
+
+                    </button>
+
+                    <button class="delete-btn">
+
+                        Delete
+
+                    </button>
+
+                </div>
+
+            `;
+
+            watchlist.appendChild(listItem);
+
+            setupCard(listItem);
+
+            saveData();
+
+            updateDashboard();
+
+            document.getElementById("animeInput")
+            .value = "";
+
+            document.getElementById("currentEpisode")
+            .value = "";
+
+            document.getElementById("animeRating")
+            .value = "";
+
+            document.getElementById("animeReview")
+            .value = "";
+
+            closeModal();
+
+        }
+
+        function setupCard(card) {
+
+            let deleteButton =
+            card.querySelector(".delete-btn");
+
+            let editButton =
+            card.querySelector(".edit-btn");
+
+            deleteButton.onclick =
+            function(e) {
+
+                e.stopPropagation();
+
+                deleteAnime(card);
+
+            };
+
+            editButton.onclick =
+            function(e) {
+
+                e.stopPropagation();
+
+                editAnime(card);
+
+            };
+
+            card.onclick =
+            function() {
+
+                card.classList.toggle("expanded");
+
+            };
+
+        }
+
+        function deleteAnime(card) {
+
+            card.remove();
+
+            saveData();
+
+            updateDashboard();
+
+        }
+
+        function editAnime(card) {
+
+            let episodeText =
+            card.querySelector(".episode-text");
+
+            let progressFill =
+            card.querySelector(".progress-fill");
+
+            let currentData =
+            episodeText.innerText;
+
+            let parts =
+            currentData.split("/");
+
+            let currentEpisode =
+            parseInt(parts[0]);
+
+            let totalEpisodes =
+            parseInt(parts[1]);
+
+            let newEpisode =
+            prompt(
+
+                "Update current episode:",
+
+                currentEpisode
+
+            );
+
+            if (
+                newEpisode !== null &&
+                newEpisode !== ""
+            ) {
+
+                episodeText.innerText =
+
+                `${newEpisode}
+                /
+                ${totalEpisodes}
+                Episodes`;
+
+                let progressPercent =
+
+                (newEpisode / totalEpisodes)
+                * 100;
+
+                progressFill.style.width =
+                progressPercent + "%";
+
+                saveData();
+
+            }
+
+        }
+
+        function saveData() {
+
+            localStorage.setItem(
+
+                "animeWatchlist",
+
+                document.getElementById("watchlist")
+                .innerHTML
+
+            );
+
+        }
+
+        function showSavedData() {
+
+            let savedData =
+            localStorage.getItem("animeWatchlist");
+
+            if (savedData) {
+
+                document.getElementById("watchlist")
+                .innerHTML = savedData;
+
+            }
+
+            let cards =
+            document.querySelectorAll("#watchlist li");
+
+            cards.forEach(card => {
+
+                setupCard(card);
+
+            });
+
+            updateDashboard();
+
+        }
+
+        function searchWatchlist() {
+
+            let input =
+            document.getElementById("searchBar")
+            .value.toLowerCase();
+
+            let animeItems =
+            document.querySelectorAll("#watchlist li");
+
+            animeItems.forEach(anime => {
+
+                let text =
+                anime.innerText.toLowerCase();
+
+                if (text.includes(input)) {
+
+                    anime.style.display = "flex";
+
+                }
+
+                else {
+
+                    anime.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+        function filterAnime() {
+
+            let selectedStatus =
+
+            document.getElementById("filterStatus")
+            .value;
+
+            let animeCards =
+
+            document.querySelectorAll("#watchlist li");
+
+            animeCards.forEach(card => {
+
+                let statusText =
+
+                card.querySelector(".status-badge")
+                .innerText
+                .trim();
+
+                if (
+                    selectedStatus === "All"
+                    ||
+                    statusText === selectedStatus
+                ) {
+
+                    card.style.display = "flex";
+
+                }
+
+                else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+        function updateDashboard() {
+
+            let cards =
+            document.querySelectorAll("#watchlist li");
+
+            let total =
+            cards.length;
+
+            let watching = 0;
+
+            let completed = 0;
+
+            let monthlyActivity = 0;
+
+            let currentMonth =
+            new Date().getMonth();
+
+            cards.forEach(card => {
+
+                let status =
+
+                card.querySelector(".status-badge")
+                .innerText
+                .trim();
+
+                if (status === "Watching") {
+
+                    watching++;
+
+                }
+
+                if (status === "Completed") {
+
+                    completed++;
+
+                }
+
+                let animeInfo =
+
+                card.querySelector(".anime-info");
+
+                let addedMonth =
+
+                parseInt(
+                    animeInfo.dataset.month
+                );
+
+                if (addedMonth === currentMonth) {
+
+                    monthlyActivity++;
+
+                }
+
+            });
+
+            let completionRate = 0;
+
+            if (total > 0) {
+
+                completionRate =
+
+                ((completed / total) * 100)
+                .toFixed(0);
+
+            }
+
+            document.getElementById("totalAnime")
+            .innerText = total;
+
+            document.getElementById("watchingAnime")
+            .innerText = watching;
+
+            document.getElementById("completedAnime")
+            .innerText = completed;
+
+            document.getElementById("completionRate")
+            .innerText =
+            completionRate + "%";
+
+            document.getElementById("monthlyActivity")
+            .innerText =
+            monthlyActivity;
+
+        }
+
+        function signupUser() {
+
+    let username =
+    document.getElementById("usernameInput")
+    .value;
+
+    let password =
+    document.getElementById("passwordInput")
+    .value;
+
+    let profileImage =
+    document.getElementById("profileImageInput")
+    .value;
+
+    if (username === "" || password === "") {
+
+        alert("Please fill all fields");
+
+        return;
+
+    }
+
+    let userData = {
+
+        username: username,
+
+        password: password,
+
+        profileImage:
+        profileImage ||
+        "https://i.imgur.com/HeIi0wU.png"
+
+    };
+
+    localStorage.setItem(
+
+        "animeUser",
+
+        JSON.stringify(userData)
+
+    );
+
+    alert("Account Created Successfully");
+
+}
+
+        function loginUser() {
+
+    let username =
+    document.getElementById("usernameInput")
+    .value;
+
+    let password =
+    document.getElementById("passwordInput")
+    .value;
+
+    let savedUser =
+    JSON.parse(
+
+        localStorage.getItem("animeUser")
+
+    );
+
+    if (
+
+        savedUser &&
+        username === savedUser.username &&
+        password === savedUser.password
+
+    ) {
+
+        document.getElementById("loginScreen")
+        .style.display = "none";
+
+        loadProfile();
+
+    }
+
+    else {
+
+        alert("Invalid Login Details");
+
+    }
+
+}
+        
+        function loadProfile() {
+
+    let savedUser =
+    JSON.parse(
+
+        localStorage.getItem("animeUser")
+
+    );
+
+    document.getElementById("profileUsername")
+    .innerText = savedUser.username;
+
+    document.getElementById("profileImage")
+    .src = savedUser.profileImage;
+
+}
+
+        function openProfile() {
+
+    document.getElementById("profileModal")
+    .style.display = "flex";
+
+}
+
+        function closeProfile() {
+
+    document.getElementById("profileModal")
+    .style.display = "none";
+
+}
+
+        function logoutUser() {
+
+    localStorage.removeItem("animeUser");
+
+    document.getElementById("loginScreen")
+    .style.display = "flex";
+
+    closeProfile();
+
+}
+let existingUser =
+localStorage.getItem("animeUser");
+
+if (existingUser) {
+
+    document.getElementById("loginScreen")
+    .style.display = "none";
+
+    loadProfile();
+
+}
+
+
+showSavedData();
+
+    </script>
+
+</body>
+
+</html>
